@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday SubhaShree! 🎆💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+    --bg-start:#0f1724;
+    --bg-end:#1a1e2b;
+    --accent-color:#d81b60;
+    --text-color:#fff;
+    --card-bg:rgba(255,255,255,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(180deg,var(--bg-start)0%,var(--bg-end)100%);
+    overflow:hidden;
+    position:relative;
+}
+.main-container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:30px;
+    max-width:1000px;
+    width:90%;
+    position:relative;
+    z-index:5;
+    flex-direction:column;
+    padding:20px;
+}
+@media(min-width:768px){.main-container{flex-direction:row;}}
+.image-section{
+    background:var(--card-bg);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:20px;
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 8px 25px rgba(0,0,0,0.2);
+    text-align:center;
+    width:280px;
+    animation:fadeIn 1.5s ease forwards;
+    position:relative;
+    z-index:6;
+}
+.image-section img{
+    width:200px;height:200px;
+    border-radius:50%;
+    object-fit:cover;
+    border:5px solid var(--accent-color);
+    box-shadow:0 0 20px rgba(216,27,96,0.6);
+    animation:pop 1s ease forwards;
+    margin-bottom:15px;
+}
+.image-section h1{
+    font-family:'Dancing Script',cursive;
+    font-size:2.8rem;
+    color:var(--accent-color);
+    text-shadow:1px 1px 5px #000;
+}
+.wish-card{
+    background:var(--card-bg);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    max-width:500px;
+    width:100%;
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 8px 25px rgba(0,0,0,0.2);
+    position:relative;
+    z-index:5;
+    animation:fadeIn 1.5s ease forwards;
+}
+.wish-card h2{
+    font-size:2rem;
+    color:var(--accent-color);
+    margin-bottom:15px;
+    font-family:'Dancing Script',cursive;
+}
+#welcome-message{
+    font-size:1.1rem;
+    line-height:1.6;
+    color:var(--text-color);
+    margin-bottom:25px;
+}
+#full-wish{
+    font-size:1.1rem;
+    line-height:1.7;
+    color:var(--text-color);
+    margin-top:20px;
+    opacity:0;
+    max-height:0;
+    overflow:hidden;
+    transition:opacity 1s ease-out,max-height 1s ease-out;
+    text-align:left;
+}
+#full-wish.revealed{opacity:1;max-height:500px;}
+.wish-card button{
+    margin-top:20px;
+    padding:1rem 2.5rem;
+    background:var(--accent-color);
+    border:none;
+    border-radius:50px;
+    color:#fff;
+    font-size:1.2rem;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow:0 6px 15px rgba(216,27,96,0.5);
+    transition:transform 0.2s,background 0.3s,box-shadow 0.3s;
+}
+.wish-card button:hover{
+    transform:scale(1.05);
+    background:#c2185b;
+    box-shadow:0 6px 20px rgba(216,27,96,0.8);
+}
+canvas{position:absolute;top:0;left:0;width:100%;height:100%;z-index:10;pointer-events:none;}
+.music-btn{
+    position:fixed;top:20px;right:20px;
+    background:#4CAF50;
+    border:none;border-radius:50%;
+    width:50px;height:50px;font-size:1.2rem;color:#fff;
+    cursor:pointer;display:none;
+    justify-content:center;align-items:center;
+    box-shadow:0 0 10px rgba(0,0,0,0.3);z-index:10;
+    transition:background 0.3s;
+}
+.music-btn.playing{background:#4CAF50;}
+.music-btn.paused{background:var(--accent-color);}
+@keyframes fadeIn{0%{opacity:0;transform:translateY(20px);}100%{opacity:1;transform:translateY(0);}}
+@keyframes pop{0%{transform:scale(0);}60%{transform:scale(1.1);}100%{transform:scale(1);}}
+</style>
+</head>
+<body>
+
+<canvas id="rocketCanvas"></canvas>
+<canvas id="heartCanvas"></canvas>
+
+<div class="main-container">
+    <div class="image-section">
+        <img src="subhashree.jpg" alt="SubhaShree Picture">
+        <h1>Happy Birthday!</h1>
+    </div>
+
+    <div class="wish-card">
+        <h2>A Special Wish For You...</h2>
+        <p id="welcome-message">Click below for a heartfelt message!</p>
+        <p id="full-wish">
+            My Dearest SubhaShree😍,<br><br>
+            On your special day, I wish you all the joy, love, and success the world has to offer. May your life be filled with endless smiles, cherished moments, and dreams that always come true.<br><br>
+            Thank you for being you – a truly wonderful, constant, and incredible person. May this year be your best one yet, filled with adventures, laughter, and everything your heart desires.<br><br>
+            With all my love🫂,<br>
+            [PRAKASH]
+        </p>
+        <button id="reveal-button" onclick="triggerReveal()">💖 Reveal My Wish 💖</button>
+    </div>
+</div>
+
+<button class="music-btn" id="music-toggle-btn" onclick="toggleMusic()">🎵</button>
+
+<audio id="bg-music" loop preload="auto"><source src="bgm.mp3" type="audio/mpeg"></audio>
+<audio id="rocket-sound" preload="auto"><source src="firecracker.mp3" type="audio/mpeg"></audio>
+
+<script>
+// ========== SETUP ==========
+const heartCanvas=document.getElementById('heartCanvas'), heartCtx=heartCanvas.getContext('2d');
+const rocketCanvas=document.getElementById('rocketCanvas'), rocketCtx=rocketCanvas.getContext('2d');
+let heartParticles=[], rockets=[], sparks=[];
+const heartColors=['#e62e6e','#ff69b4','#ffb3c1','#d81b60','#ff1493','#ff69b4','#ff4500'];
+let heartShowerActive=false;
+
+function resizeCanvas(){
+    heartCanvas.width=rocketCanvas.width=window.innerWidth;
+    heartCanvas.height=rocketCanvas.height=window.innerHeight;
+}
+window.addEventListener('resize',resizeCanvas);
+resizeCanvas();
+
+// ========== HEARTS ==========
+class HeartParticle{
+    constructor(x,y){this.x=x;this.y=y;this.color=heartColors[Math.floor(Math.random()*heartColors.length)];this.size=Math.random()*10+10;this.speed=Math.random()*2+1;this.rotation=Math.random()*Math.PI*2;this.rotationSpeed=Math.random()*0.05-0.025;this.opacity=1;this.gravity=0.03;}
+    update(){this.y+=this.speed;this.speed+=this.gravity;this.rotation+=this.rotationSpeed;return this.y>heartCanvas.height+50||this.opacity<=0;}
+    draw(){heartCtx.save();heartCtx.globalAlpha=this.opacity;heartCtx.translate(this.x,this.y);heartCtx.rotate(this.rotation);heartCtx.fillStyle=this.color;heartCtx.beginPath();heartCtx.moveTo(0,this.size/4);heartCtx.bezierCurveTo(this.size/2,-this.size/2,this.size,0,0,this.size);heartCtx.bezierCurveTo(-this.size,0,-this.size/2,-this.size/2,0,this.size/4);heartCtx.closePath();heartCtx.fill();heartCtx.restore();}
+}
+function animateHearts(){
+    heartCtx.clearRect(0,0,heartCanvas.width,heartCanvas.height);
+    if(heartShowerActive && Math.random()<0.7) heartParticles.push(new HeartParticle(Math.random()*heartCanvas.width,-20));
+    for(let i=heartParticles.length-1;i>=0;i--){const p=heartParticles[i];if(p.update()){heartParticles.splice(i,1);}else{p.draw();}}
+    requestAnimationFrame(animateHearts);
+}
+animateHearts();
+
+// ========== ROCKETS ==========
+class Rocket{
+    constructor(){
+        this.x=Math.random()*rocketCanvas.width;
+        this.y=rocketCanvas.height;
+        this.vy=-(Math.random()*5+7);
+        this.exploded=false;
+        this.color=`hsl(${Math.random()*360},100%,60%)`;
+        this.sparks=[];
+    }
+    update(){
+        if(!this.exploded){
+            this.y+=this.vy;
+            this.vy+=0.15;
+            if(Math.random()<0.05)this.explode();
+        }
+        this.sparks.forEach(s=>{s.x+=s.vx;s.y+=s.vy;s.alpha-=0.03;s.vy+=0.05;});
+        this.sparks=this.sparks.filter(s=>s.alpha>0);
+    }
+    draw(){
+        if(!this.exploded){rocketCtx.fillStyle=this.color;rocketCtx.fillRect(this.x-2,this.y-10,4,10);}
+        this.sparks.forEach(s=>{rocketCtx.globalAlpha=s.alpha;rocketCtx.fillStyle=s.color;rocketCtx.fillRect(s.x,s.y,2,2);rocketCtx.globalAlpha=1;});
+    }
+    explode(){
+        this.exploded=true;
+        for(let i=0;i<40;i++){
+            const angle=Math.random()*2*Math.PI, speed=Math.random()*5;
+            this.sparks.push({x:this.x,y:this.y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,alpha:1,color:`hsl(${Math.random()*360},100%,60%)`});
+            heartParticles.push(new HeartParticle(this.x,this.y));
+        }
+    }
+}
+
+function animateRockets(){
+    rocketCtx.clearRect(0,0,rocketCanvas.width,rocketCanvas.height);
+    rockets.forEach(r=>{r.update();r.draw();});
+    rockets=rockets.filter(r=>!r.exploded || r.sparks.length>0);
+    requestAnimationFrame(animateRockets);
+}
+animateRockets();
+
+// ========== MUSIC ==========
+const music=document.getElementById('bg-music');
+const rocketSound=document.getElementById('rocket-sound');
+const musicToggleBtn=document.getElementById('music-toggle-btn');
+const revealButton=document.getElementById('reveal-button');
+const fullWish=document.getElementById('full-wish');
+const shortMessage=document.getElementById('welcome-message');
+let isPlaying=false;
+
+function toggleMusic(){
+    if(isPlaying){music.pause();musicToggleBtn.classList.remove('playing');musicToggleBtn.classList.add('paused');musicToggleBtn.textContent='🔇';}
+    else{music.play().catch(e=>console.error(e));musicToggleBtn.classList.add('playing');musicToggleBtn.classList.remove('paused');musicToggleBtn.textContent='🎵';}
+    isPlaying=!isPlaying;
+}
+
+// ========== REVEAL ==========
+function triggerReveal(){
+    if(revealButton.disabled)return;
+    revealButton.disabled=true;
+    rocketSound.currentTime=0;rocketSound.play().catch(()=>{});
+    let count=0;
+    const rocketInterval=setInterval(()=>{
+        rockets.push(new Rocket());
+        count++;
+        if(count>=12) clearInterval(rocketInterval);
+    },250);
+    setTimeout(()=>{
+        heartShowerActive=true;
+        shortMessage.style.display='none';
+        fullWish.classList.add('revealed');
+        revealButton.textContent="💖 Happy Birthday! 💖";
+        setTimeout(()=>{music.play().catch(()=>{});musicToggleBtn.style.display='flex';},1500);
+        setTimeout(()=>{heartShowerActive=false;},12000);
+    },2000);
+}
+</script>
+</body>
+</html>
